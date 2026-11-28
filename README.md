@@ -2,7 +2,7 @@
 
 **Owner:** Davor Mulalić — P.U. Internationale Deutsche Schule Sarajevo
 **Purpose:** Universal AI Coding Assistant operating system for all projects
-**Version:** 1.8.1 — November 2026
+**Version:** 1.9.0 — November 2026
 
 ---
 
@@ -267,7 +267,14 @@ v1.3  2026-07  Added: E-13 (checkable rules ship as automation), M-23
                Constraint: every change replaces a manual step or removes
                tokens; subagent rules and MCP expansion rejected by that test.
 
-v1.8.1 2026-11  Hygiene + personal-web-page maintenance lessons: every live
+v1.9.0 2026-11  BGT end-of-project update (M-22 KRAJ): new E-26 (deploy
+               identity equals commit identity), E-27 (static derived
+               artifacts carry provenance), E-28 (every refund path paired
+               with a cap), E-29 (security-test fixtures forged at runtime);
+               Learned-From additions to M-4, E-12, A-1; FEATURE_LIFECYCLE
+               freeze-reopen note; DL-025 to DL-030.
+
+v1.8.1 2026-11  Hygiene + personal-web-page maintenance lessons: every livev1.8.1 2026-11  Hygiene + personal-web-page maintenance lessons: every live
                version stamp unified; CLAUDE.md template now inlines all
                🔴 rules (M-23, M-24, E-18, E-19, E-22, C-12, C-13 were
                missing); A-8 free-plan pausing + E-12 always-green checks.

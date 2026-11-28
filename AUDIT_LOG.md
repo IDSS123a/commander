@@ -1,6 +1,6 @@
 # AUDIT_LOG.md — Commander Audit History
 # Commander — Project Operating System
-# Version 1.8.1 — November 2026
+# Version 1.9.0 — November 2026
 
 ---
 
@@ -589,4 +589,45 @@ deprecations — hygiene fixes and two Learned-From additions (A-8, E-12).
 
 ---
 
-*Commander v1.8.1 — IDSS123a Organisation*
+## AUDIT-011: BGT end-of-project M-22 KRAJ execution (v1.9.0)
+
+**Date:** 2026-11-28
+**Project:** business-governance-tool (BGT) — bgt.ai-studio.wiki
+**Trigger:** Director approved `docs/COMMANDER_UPDATE_PROPOSAL.md` ("odobri"),
+completing M-22 step 5 for the BGT project.
+
+### Changes
+- **M-4 Learned-From added:** any fact about a third-party platform's limit,
+  price, terms or identity requirement is verified against the platform's
+  LIVE documentation before it gates a deploy or a decision (8 violations
+  counted in BGT).
+- **E-12 Learned-From added:** platform pre-flight before the first
+  production deploy (12 gotchas counted in BGT).
+- **A-1 Learned-From added:** source-contract tests are tripwires only;
+  string presence is not proof of behaviour (BGT-DL-068 pulsing defect
+  survived 9 passing string tests).
+- **New rules E-26 (Deploy Identity Equals Commit Identity), E-27 (Static
+  Derived Artifacts Carry Provenance), E-28 (Every Refund Path Is Paired
+  With a Cap), E-29 (Security-Test Fixtures Are Forged at Runtime)** — all
+  STANDARD, all with BGT evidence.
+- **FEATURE_LIFECYCLE Step 1:** owner-ordered change reopens a frozen scope
+  for exactly the ordered change; reopen recorded in DECISION_LOG.
+- **DECISION_LOG:** DL-025 to DL-030 added.
+- **Version stamps:** all live stamps + `VERSION` 1.8.1 → 1.9.0; historical
+  mentions left untouched.
+
+### Post-update checklist
+- [x] Every live stamp + `VERSION` = 1.9.0 (grep-verified; remaining 1.8.1
+      mentions are historical)
+- [x] COMMANDER_CHANGELOG, README history, AUDIT_LOG updated
+- [x] Commit `feat: Commander v1.9.0 — BGT end-of-project update`
+- [ ] Pushed to `main` and tagged `v1.9.0` (blocked on collaborator write
+      access for `mulalicprivate71` on `IDSS123a/commander`)
+
+---
+
+*Next audit due: January 2027 or after 5th project completion, whichever comes first.*
+
+---
+
+*Commander v1.9.0 — IDSS123a Organisation*

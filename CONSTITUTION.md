@@ -1,6 +1,6 @@
 # CONSTITUTION.md — Universal AI Mindset
 # Commander — Project Operating System
-# Version 1.8.1 — November 2026
+# Version 1.9.0 — November 2026
 # Applies to: ALL projects under IDSS123a organisation
 
 ---
@@ -169,6 +169,8 @@ instead of the 58 used as the baseline).
 **The rule covers more than code (Weekly Menu, October 2026).** One near-miss per sprint, each in a different place: a drafted message to a third party stated an unconfirmed fact about the owner (S00), a suggested dish translation contradicted the dish's own ingredients (S00), a non-technical controller's legal terms were nearly recorded as legal fact (S02), and a hosting platform's import screen offered an "integration" that would have created a new empty database and injected a service-role key (S03). Drafted outbound messages, content facts and platform-suggested integrations are checked against evidence exactly like code.
 
 **Learned from (IBL Lesson Planner, v1.8.0):** "30 minutes without activity" also means "the tab was closed and reopened tomorrow"; "the eval never touches production keys" was stated without checking key identity; an existence probe called a function that deletes. Probe only side-effect-free objects; check identity before a claim (Sprints 04–06).
+
+**Learned from (BGT, v1.9.0):** any fact about a third-party platform's limit, price, terms or identity requirement is verified against the platform's LIVE documentation or dashboard before it enters a design decision, report or PRD — and the verification method is recorded next to the fact. BGT accumulated 8 platform-fact violations across 3 projects' worth of sprints (Gemini EEA terms missed until live terms were read; Vercel Hobby commercial-use clause; Supabase dashboard auth settings discovered at first live sign-in; the deploy-identity blockage recurred twice with two different unverified author identities).
 
 ---
 
@@ -714,4 +716,4 @@ Never create, mint, borrow or reuse a session for a real user account. No admin-
 
 ---
 
-*Commander v1.8.1 — IDSS123a Organisation — Davor Mulalić — direktor@idss.ba*
+*Commander v1.9.0 — IDSS123a Organisation — Davor Mulalić — direktor@idss.ba*

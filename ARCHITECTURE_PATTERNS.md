@@ -1,6 +1,6 @@
 # ARCHITECTURE_PATTERNS.md — Universal Structural Rules
 # Commander — Project Operating System
-# Version 1.8.1 — November 2026
+# Version 1.9.0 — November 2026
 
 ---
 
@@ -66,7 +66,21 @@ React Component
 
 ---
 
-## A-2. Feature-Based Folder Structure
+**Learned from (BGT, v1.9.0):** The five layers do not make string-presence
+tests sufficient. A source-contract test (asserting a string exists in a
+file) is a tripwire only when the behaviour cannot be exercised in the test
+environment — string presence is not proof of correct behaviour. Proof: nine
+string tests in BGT (`features/layout/fit-screen.test.ts`,
+`features/layout/progress-loader-contract.test.ts`) passed while a live
+pulsing defect (BGT-DL-068: the page alternating between scaled and
+unscaled on every genuine re-measure) was present, because the defect lived
+in runtime ordering the strings did not capture. A defect found under a
+passing source-contract test must receive a behaviour-level check as a
+follow-up before the finding is closed.
+
+---
+
+## A-2. Feature-Based Folder Structure## A-2. Feature-Based Folder Structure
 
 ```
 features/
@@ -639,4 +653,4 @@ Any fetch the application makes to a URL supplied or suggested by an untrusted s
 
 ---
 
-*Commander v1.8.1 — IDSS123a Organisation*
+*Commander v1.9.0 — IDSS123a Organisation*

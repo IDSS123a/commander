@@ -1,6 +1,6 @@
 # FEATURE_LIFECYCLE.md — Universal Feature Build Process
 # Commander — Project Operating System
-# Version 1.8.1 — November 2026
+# Version 1.9.0 — November 2026
 
 ---
 
@@ -40,7 +40,11 @@ mind while writing `SPEC.md`'s acceptance criteria:
   specific, falsifiable claim as something to verify against actual
   wired logic, not just visually.
 
-If `/specify` cannot answer all of `SPEC.md`'s sections: STOP and ask.
+- An owner-ordered change reopens a frozen scope for exactly the ordered
+  change — nothing more. Record the reopen in DECISION_LOG so the freeze
+  and its narrow lifting are both auditable.
+
+If `/specify` cannot answerIf `/specify` cannot answer all of `SPEC.md`'s sections: STOP and ask.
 
 ---
 
@@ -178,4 +182,4 @@ Next sprint: Sprint 08 — OCR Pipeline
 
 ---
 
-*Commander v1.8.1 — IDSS123a Organisation*
+*Commander v1.9.0 — IDSS123a Organisation*

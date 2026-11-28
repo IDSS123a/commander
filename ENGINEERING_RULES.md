@@ -1,6 +1,6 @@
 # ENGINEERING_RULES.md — Universal Engineering Standards
 # Commander — Project Operating System
-# Version 1.8.1 — November 2026
+# Version 1.9.0 — November 2026
 
 ---
 
@@ -459,6 +459,13 @@ Never do these without explicit written approval in the project `DECISION_LOG.md
 
 **Learned from (IBL Lesson Planner, v1.8.0):** JavaScript `\b` is ASCII-only, so č ć š ž đ are not word characters (use Unicode lookarounds); a persisted SDK session survives a closed tab, so in-tab idle timers miss "came back tomorrow"; Playwright `addInitScript` runs on every navigation; a cross-origin mock must send the real API's CORS exposure headers (e.g. `content-range`) or the page reads nothing and a screenshot shows a bug that does not exist; a component placed beside another zone must size itself by its container (ResizeObserver), not the viewport; a cloud environment can allow a host while the session's permission check still refuses the command — then cross-browser proof comes from the owner's devices.
 
+- **Platform pre-flight before the first production deploy (v1.9.0).**
+  Mechanically verify, at the platform's dashboard/docs, not from memory:
+  (a) the git commit-author email matches an account authorized to deploy
+  (private repos enforce this hard — TEAM_ACCESS_REQUIRED);
+  (b) every auth-related dashboard setting the code depends on (site URL,
+  OTP length, templates); (c) every direct DB write has a verified grant;
+  (d) with a nonce CSP, `next build` lists every page as dynamic.
 - **A scheduled check that is always green proves nothing (v1.8.1 —
   personal-web-page).** `curl` exits 0 on HTTP 4xx/5xx unless called with
   `--fail`, so a keep-alive workflow ran "success" for weeks while every
@@ -662,6 +669,44 @@ A source file imported by two runtimes (Vite and Deno, browser and server) uses 
 
 **Learned from:** IBL Lesson Planner — a `@/` alias added to a file that the Deno eval script also imports failed `deno check` in CI (PR #48); a cloud worker restart had removed Deno and tests ran through a shim (Sprint 05).
 
+## E-26. Deploy Identity Equals Commit Identity `[ACTIVE]` 🟡 STANDARD
+
+*Added: v1.9.0, November 2026.*
+
+The git commit-author email used by any automated builder matches an account authorized to deploy on the target platform, and that identity pair is recorded in the project's OPS notes. After ANY change of repository visibility, collaborator set or platform connection, run a deploy verification immediately — a green CI build alone does not prove delivery.
+
+**Learned from:** BGT — the block fired twice with two different unverified identities (Sprint 00: `direktor@idss.ba` post-migration agent `agent@bgt.local`, then a GitHub noreply); making the repo private silently re-armed the check (BGT-DL-070/071).
+
 ---
 
-*Commander v1.8.1 — IDSS123a Organisation*
+## E-27. Static Derived Artifacts Carry Provenance `[ACTIVE]` 🟡 STANDARD
+
+*Added: v1.9.0, November 2026.*
+
+Any static artifact derived from an external source (knowledge snapshot, reading cards, fixture corpus) records, next to its build script: build date, source snapshot reference, and a staleness statement — what upstream changes are NOT included. Upstreams that update continuously are documented as NOT covered unless a sync path exists.
+
+**Learned from:** BGT — the knowledge core was a static snapshot while its upstream product updated daily; nothing in the rules made the staleness visible until an explicit Owner-ordered audit (BGT-DL-069).
+
+---
+
+## E-28. Every Refund Path Is Paired With a Cap `[ACTIVE]` 🟡 STANDARD
+
+*Added: v1.9.0, November 2026.*
+
+Every "free on failure" / refund path is paired with a per-day cap or an idempotency key. A refund loop is a quota-bypass vulnerability class: failure → refund → retry consumes infinite service.
+
+**Learned from:** BGT — the fallback path refunded credits on failure, making the absolute 2-prompt limit bypassable; found by stress analysis and fixed with a daily degraded cap + refund-only-on-nothing-delivered (BGT-DL-034, L2 wall runs).
+
+---
+
+## E-29. Security-Test Fixtures Are Forged at Runtime `[ACTIVE]` 🟡 STANDARD
+
+*Added: v1.9.0, November 2026.*
+
+Security-test fixtures (JWTs, tokens, signatures) are constructed at runtime, never committed as literals — host secret scanners cannot distinguish a fixture from a leak, and a rejected push surfaces as misleading transport errors. When a push is rejected by secret scanning, diagnose via a control push of a known object before assuming corruption.
+
+**Learned from:** BGT — push protection blocked a legitimate forged-JWT RLS test fixture; the fix (runtime forging + full history rewrite) cost a forensic cycle (BGT-DL-062).
+
+---
+
+*Commander v1.9.0 — IDSS123a Organisation*

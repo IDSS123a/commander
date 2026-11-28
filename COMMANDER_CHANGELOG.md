@@ -7,7 +7,36 @@
 
 ---
 
-## v1.8.1 (2026-11-20) — hygiene + personal-web-page maintenance lessons
+## v1.9.0 (2026-11-28) — BGT end-of-project update
+
+Director-approved ("odobri", 2026-11-28) after `docs/COMMANDER_UPDATE_PROPOSAL.md`
+was read in full. Full entry: `AUDIT_LOG.md` AUDIT-011.
+
+- NEW RULE E-26 (STANDARD): Deploy Identity Equals Commit Identity —
+  on Vercel Hobby + private repos the commit-author email must belong to
+  the deploy team; visibility changes re-arm the check; the deploy job,
+  not the CI run, is the delivery gate.
+- NEW RULE E-27 (STANDARD): Static Derived Artifacts Carry Provenance —
+  snapshot date, source URL and known exclusions live next to the data.
+- NEW RULE E-28 (STANDARD): Every Refund Path Is Paired With a Cap —
+  free-on-failure refunds without caps are a quota-bypass class.
+- NEW RULE E-29 (STANDARD): Security-Test Fixtures Are Forged at Runtime —
+  never commit credential-shaped literals; push protection fingerprints them.
+- CONSTITUTION M-4 Learned-From (BGT, v1.9.0): third-party platform facts
+  verified against LIVE docs before gating deploy/decisions.
+- ENGINEERING_RULES E-12 Learned-From: platform pre-flight before the first
+  production deploy (4 checks a–d).
+- ARCHITECTURE_PATTERNS A-1 Learned-From: source-contract tests are
+  tripwires only; behaviour-level check required when a defect survives them.
+- FEATURE_LIFECYCLE Step 1: owner-ordered change reopens a frozen scope for
+  exactly the ordered change; reopen recorded in DECISION_LOG.
+- DECISION_LOG: DL-025 to DL-030 added (deploy identity, runtime fixtures,
+  refund caps, snapshot provenance, owner verification, knowledge budget).
+- Version stamps: all live stamps + `VERSION` → 1.9.0.
+
+---
+
+## v1.8.1 (2026-11-20)## v1.8.1 (2026-11-20) — hygiene + personal-web-page maintenance lessons
 
 Director-approved (personal-web-page, "Ostalo imaš moju saglasnost", 2026-11-20)
 after a file-by-file review of v1.8.0. Full entry: `AUDIT_LOG.md` AUDIT-010.
@@ -579,4 +608,4 @@ blanket MCP server expansion.
 
 ---
 
-*Commander v1.8.1 — IDSS123a Organisation — Davor Mulalić — direktor@idss.ba*
+*Commander v1.9.0 — IDSS123a Organisation — Davor Mulalić — direktor@idss.ba*
