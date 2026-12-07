@@ -256,7 +256,7 @@ Commander v1.6 — see COMMANDER_CHANGELOG.md for the full list.
 - [x] Every live stamp + `VERSION` = 1.10.0 (grep-verified; remaining 1.9.0 mentions are historical)
 - [x] COMMANDER_CHANGELOG, README history, AUDIT_LOG updated
 - [x] Commit `feat: Commander v1.10.0 — BGT end-of-project update (round 2)`
-- [ ] Pushed to `main` and tagged `v1.10.0` (waiting for the Director's explicit permission: the BGT project CLAUDE.md says the agent stops before step 5)
+- [x] Pushed to `main` and tagged `v1.10.0` (Director's explicit permission "Da, pošalji", 2026-12-07)
 
 ---
 
