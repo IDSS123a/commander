@@ -1,6 +1,6 @@
 # CONSTITUTION.md — Universal AI Mindset
 # Commander — Project Operating System
-# Version 1.9.0 — November 2026
+# Version 1.10.0 — December 2026
 # Applies to: ALL projects under IDSS123a organisation
 
 ---
@@ -171,6 +171,8 @@ instead of the 58 used as the baseline).
 **Learned from (IBL Lesson Planner, v1.8.0):** "30 minutes without activity" also means "the tab was closed and reopened tomorrow"; "the eval never touches production keys" was stated without checking key identity; an existence probe called a function that deletes. Probe only side-effect-free objects; check identity before a claim (Sprints 04–06).
 
 **Learned from (BGT, v1.9.0):** any fact about a third-party platform's limit, price, terms or identity requirement is verified against the platform's LIVE documentation or dashboard before it enters a design decision, report or PRD — and the verification method is recorded next to the fact. BGT accumulated 8 platform-fact violations across 3 projects' worth of sprints (Gemini EEA terms missed until live terms were read; Vercel Hobby commercial-use clause; Supabase dashboard auth settings discovered at first live sign-in; the deploy-identity blockage recurred twice with two different unverified author identities).
+
+**Learned from (BGT, v1.10.0):** a free tier is proven only by one real call per model that returns a real answer (status code AND content); a model list, a dashboard label or a 200 alone is not proof. Owner instructions that name a UI element (button, tab, permission, secret name) are checked against the live UI or its documentation first. Five further platform-fact violations in December 2026: Cerebras asked for a bank card, SambaNova answered 402 on every model, GitHub Models answered 200 with a 2-character "OK" body, a secret name with the forbidden `GITHUB_` prefix was given to the Owner, and a permission was placed under the wrong tab.
 
 ---
 
@@ -716,4 +718,4 @@ Never create, mint, borrow or reuse a session for a real user account. No admin-
 
 ---
 
-*Commander v1.9.0 — IDSS123a Organisation — Davor Mulalić — direktor@idss.ba*
+*Commander v1.10.0 — IDSS123a Organisation — Davor Mulalić — direktor@idss.ba*

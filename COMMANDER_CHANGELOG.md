@@ -7,6 +7,27 @@
 
 ---
 
+## v1.10.0 (2026-12-07) — BGT end-of-project update, round 2
+
+Director-approved ("odobri", 2026-12-07) after Amendment 1 of
+`docs/COMMANDER_UPDATE_PROPOSAL.md`. Full entry: `AUDIT_LOG.md` AUDIT-012.
+
+- NEW RULE E-30 (CRITICAL): canonical elements are written by the system;
+  every check code sent to a model is explained; LLM gates are calibrated.
+- NEW RULE E-31 (CRITICAL): A/B valid only interleaved with the instrument
+  available in 90% of cases; judge calibrated first; release needs two days.
+- NEW RULE E-32 (STANDARD): prompt rules must not contradict each other;
+  a format fix stays in its format.
+- NEW RULE E-33 (CRITICAL): the Owner never types a secret into a tracked file.
+- NEW RULE E-34 (STANDARD): model output is never repaired by cutting.
+- NEW RULE E-35 (STANDARD): stand-ins carry a dated removal ticket and a label.
+- NEW RULE E-36 (STANDARD): source ranking is architecture.
+- NEW RULE E-37 (STANDARD): marketing reach matches the product's access rules.
+- NEW RULE E-38 (STANDARD): a new provider is probed before integration.
+- CONSTITUTION M-4 Learned-From (BGT, v1.10.0): a free tier is proven only by
+  a real answer; UI instructions to the Owner are checked first.
+- DECISION_LOG DL-031 to DL-035.
+
 ## v1.9.0 (2026-11-28) — BGT end-of-project update
 
 Director-approved ("odobri", 2026-11-28) after `docs/COMMANDER_UPDATE_PROPOSAL.md`

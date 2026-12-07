@@ -239,6 +239,27 @@ Commander v1.6 — see COMMANDER_CHANGELOG.md for the full list.
 
 ---
 
+## AUDIT-012: BGT M-22 KRAJ round 2 (v1.10.0)
+
+**Date:** 2026-12-07
+**Project:** business-governance-tool (BGT) — bgt.ai-studio.wiki
+**Trigger:** Director approved Amendment 1 of `docs/COMMANDER_UPDATE_PROPOSAL.md` ("odobri", 2026-12-07).
+
+### Changes
+- **M-4 Learned-From added (BGT, v1.10.0):** a free tier is proven only by a real answer; UI instructions to the Owner are checked first (5 further violations).
+- **New rules:** E-30 (canonical elements written by the system; LLM gates calibrated, CRITICAL), E-31 (measure with a calibrated, available instrument, twice, CRITICAL), E-32 (prompt rules must not contradict each other), E-33 (the Owner never types a secret into a tracked file, CRITICAL), E-34 (model output is never repaired by cutting), E-35 (a stand-in carries a dated removal ticket and a visible label), E-36 (source ranking is architecture), E-37 (marketing reach matches the product's access rules), E-38 (a new provider is probed before it is integrated).
+- **DECISION_LOG:** DL-031 to DL-035 added.
+- **Version stamps:** all live stamps + `VERSION` 1.9.0 → 1.10.0; historical mentions left untouched.
+- **Deprecations:** none (the two-measurement release rule caught two false winners and stays).
+
+### Post-update checklist
+- [x] Every live stamp + `VERSION` = 1.10.0 (grep-verified; remaining 1.9.0 mentions are historical)
+- [x] COMMANDER_CHANGELOG, README history, AUDIT_LOG updated
+- [x] Commit `feat: Commander v1.10.0 — BGT end-of-project update (round 2)`
+- [ ] Pushed to `main` and tagged `v1.10.0` (waiting for the Director's explicit permission: the BGT project CLAUDE.md says the agent stops before step 5)
+
+---
+
 *Next audit due: January 2027 or after 5th project completion, whichever comes first.*
 
 ---

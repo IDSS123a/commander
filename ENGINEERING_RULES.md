@@ -1,6 +1,6 @@
 # ENGINEERING_RULES.md — Universal Engineering Standards
 # Commander — Project Operating System
-# Version 1.9.0 — November 2026
+# Version 1.10.0 — December 2026
 
 ---
 
@@ -709,4 +709,94 @@ Security-test fixtures (JWTs, tokens, signatures) are constructed at runtime, ne
 
 ---
 
-*Commander v1.9.0 — IDSS123a Organisation*
+## E-30. Canonical Elements Are Written by the System; LLM Gates Are Calibrated `[ACTIVE]` 🔴 CRITICAL
+
+*Added: v1.10.0, December 2026.*
+
+Wherever an element of model output is canonical (a marker, a fixed rule sentence, a placeholder convention), the system writes or rewrites it itself; only content goes back to the model. Every check code sent back to a model carries a one-line explanation in words. An LLM gate (critic, judge) is calibrated on seeded defects before it is trusted; a gate whose scores never fall below the bar is not a gate.
+
+**Learned from:** BGT — an LLM paraphrased required elements past regex gates and failures became fallback rates (2026-11-29); an LLM critic scored visibly cut prompts up to 100 (forensic audit 2026-11-29); the live build delivered no prompt for case T21 because the composer wrote "[Assumption]" in every revision while the feedback carried only the code `mixed_uncertainty_convention` (BGT-DL-090).
+
+---
+
+## E-31. Measure With a Calibrated, Available Instrument, Twice `[ACTIVE]` 🔴 CRITICAL
+
+*Added: v1.10.0, December 2026.*
+
+An A/B comparison between builds is valid only when both ran interleaved under the same conditions and the measuring instrument (critic, judge) was available in at least 90% of cases; the report states that availability, and a run below it is void. The judge is calibrated on its own disagreements before builds are tuned against it. A release needs a valid win on two separate days. A single-case win is a hypothesis, never evidence. A batch that never started (platform startup failure) is rerun, never counted.
+
+**Learned from:** BGT — critic unreachable in 19 of 30 cases from quota exhaustion (2026-11-29); version 8 measurement void at critic 21/30 (2026-12-02); the judge punished labelled assumptions and placeholders in opposite directions (2026-12-02); the same build moved by about 4 wins between runs; version 10 won its single-case retest 2:0 and then lost the full run 15/5/8 against 16/1/13 (BGT-DL-094).
+
+---
+
+## E-32. Prompt Rules Must Not Contradict Each Other `[ACTIVE]` 🟡 STANDARD
+
+*Added: v1.10.0, December 2026.*
+
+Before a change to the rules a product gives an LLM, list every rule that speaks about the same element and reconcile them in one place. A fix aimed at one output format stays scoped to that format; changing a rule that every prompt carries needs its own A/B before it is bundled with other changes.
+
+**Learned from:** BGT — "unknowns become [placeholders]" stood beside "never leave square-bracket placeholders", so a sponsorship email left "£[amount]" in every price (case T26, lost in both builds); "(assumption)" in the instructions against "[Assumption]" rejected by the product's own check (T21); banning every bracket instead made the answer invent club, company and director names (2026-12-06).
+
+---
+
+## E-33. The Owner Never Types a Secret Into a Tracked File `[ACTIVE]` 🔴 CRITICAL
+
+*Added: v1.10.0, December 2026.*
+
+Secrets are entered only into a platform's secret store, or into a copy outside the repository through a helper command. Before committing any file the Owner may have touched, diff it. The secret guard carries patterns for literal passwords and connection strings with a password.
+
+**Learned from:** BGT — the Owner was told to replace a password placeholder in a SQL file inside the repository; the next `git add` committed the real database password to the private repo, and the guard had no pattern for it (2026-11-29; placeholder restored, password rotated, two guard patterns added).
+
+---
+
+## E-34. Model Output Is Never Repaired by Cutting `[ACTIVE]` 🟡 STANDARD
+
+*Added: v1.10.0, December 2026.*
+
+Over-limit model output goes back for revision or fails visibly; it is never truncated to fit a schema or a length limit.
+
+**Learned from:** BGT — lenient `.slice(0, max)` in the agent schemas silently cut 7 of 21 production prompts mid-sentence, and the critic still scored them up to 100 (forensic audit 2026-11-29).
+
+---
+
+## E-35. A Stand-In Carries a Dated Removal Ticket and a Visible Label `[ACTIVE]` 🟡 STANDARD
+
+*Added: v1.10.0, December 2026.*
+
+Every stand-in (a deterministic stage instead of the planned model, a static snapshot instead of a live source) has a dated removal ticket, and while it faces users it is labelled as such and never consumes what the product promises.
+
+**Learned from:** BGT — the stage-1 deterministic composer was shown to the Owner as the product ("Ovo je sramota", 2026-11-22); the static knowledge core and keyword retrieval meant for one sprint outlived the cancelled Sprint 3 (2026-11-29).
+
+---
+
+## E-36. Source Ranking Is Architecture `[ACTIVE]` 🟡 STANDARD
+
+*Added: v1.10.0, December 2026.*
+
+When the Owner ranks knowledge sources, the ranking is built into pipeline order and gates (source A first, B and C only refine), not into a retrieval weight. Ask for the precedence among sources at design time.
+
+**Learned from:** BGT — the Owner ranked the book "Mastering Prompt Engineering" above the other two sources ("To je ogromna greška", 2026-11-29); the original design had treated all three as equal keyword retrieval (BGT-DL-077).
+
+---
+
+## E-37. Marketing Reach Matches the Product's Access Rules `[ACTIVE]` 🟡 STANDARD
+
+*Added: v1.10.0, December 2026.*
+
+Before a paid campaign starts, its targeting is checked against every access gate of the product (region, age, invitation), and the full sign-up path is verified live from inside the target region. Launch checks left TODO block the campaign.
+
+**Learned from:** BGT — worldwide LinkedIn ads produced no sign-up request from anyone but the Owner (Resend log, 2026-12-06), while the product blocks the EEA, Switzerland and the UK; the live SMTP check (Sprint 01 task 1B-05) had stayed TODO since 2026-11-22.
+
+---
+
+## E-38. A New Provider Is Probed Before It Is Integrated `[ACTIVE]` 🟡 STANDARD
+
+*Added: v1.10.0, December 2026.*
+
+A new AI or service provider first gets a probe that prints status codes and the start of the reply only (never keys), one tiny call per model; integration code is written only after a real answer, and the probe result is recorded in the decision log.
+
+**Learned from:** BGT — SambaNova (402 on every model), GitHub Models (a 2-character "OK" body) and Cerebras (bank card required) were rejected by probes in one afternoon; Cloudflare Workers AI passed and was integrated the same day (BGT-DL-092).
+
+---
+
+*Commander v1.10.0 — IDSS123a Organisation*

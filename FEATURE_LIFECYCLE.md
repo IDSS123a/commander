@@ -1,6 +1,6 @@
 # FEATURE_LIFECYCLE.md — Universal Feature Build Process
 # Commander — Project Operating System
-# Version 1.9.0 — November 2026
+# Version 1.10.0 — December 2026
 
 ---
 
@@ -182,4 +182,4 @@ Next sprint: Sprint 08 — OCR Pipeline
 
 ---
 
-*Commander v1.9.0 — IDSS123a Organisation*
+*Commander v1.10.0 — IDSS123a Organisation*

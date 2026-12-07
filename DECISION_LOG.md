@@ -1,6 +1,6 @@
 # DECISION_LOG.md — Universal Technology Decisions
 # Commander — Project Operating System
-# Version 1.9.0 — November 2026
+# Version 1.10.0 — December 2026
 
 ---
 
@@ -364,4 +364,44 @@ than any feature adds.
 
 ---
 
-*Commander v1.9.0 — IDSS123a Organisation**Commander v1.9.0 — IDSS123a Organisation*
+## DL-031 — Outcome evaluation of an LLM product
+
+**Date:** 2026-12-07
+**Decision:** An LLM product is measured with three prompts per case (the user's plain request, a template, the product), a judge from another model family in both orders, interleaved runs, the instrument's availability reported, a 90% validity floor and a two-day release rule.
+**Rationale:** BGT (BGT-DL-080, 089, 091, 094): the rule caught two false winners (version 8, version 10) and released version 9, which won 48, lost 10 and tied 31 over 89 judged cases against the plain request.
+
+---
+
+## DL-032 — A product's learning loop is dated and reversible
+
+**Date:** 2026-12-07
+**Decision:** Every evaluation loss becomes a dated lesson tied to its run ids, every clear win a gold example; a lesson that swings a case between two failure modes is removed.
+**Rationale:** BGT (BGT-DL-088, 089): lessons L07 and L12 pushed invented example figures and were removed; L20 was rejected with version 10.
+
+---
+
+## DL-033 — Provider chain for zero-cost products
+
+**Date:** 2026-12-07
+**Decision:** Provider pools run in a fixed order; a failing link ends at once on 401, 402, 403 or 429; a reserve provider is last, never first.
+**Rationale:** BGT (BGT-DL-056, 092, 093): Gemini, Groq, Mistral, then Cloudflare Workers AI with two accounts as the reserve.
+
+---
+
+## DL-034 — Several accounts of one service to add up free allowances
+
+**Date:** 2026-12-07
+**Decision:** Using several accounts of one service to add up free allowances breaks most providers' terms; the Owner is told, decides, and the decision is logged.
+**Rationale:** BGT (BGT-DL-093): the Owner chose a second Cloudflare account after being told.
+
+---
+
+## DL-035 — A platform startup failure is not a measurement
+
+**Date:** 2026-12-07
+**Decision:** A CI or evaluation batch that never started is rerun and never counted.
+**Rationale:** BGT (BGT-DL-094): GitHub Actions failed at startup twice in a row on an unchanged workflow; the third start ran normally.
+
+---
+
+*Commander v1.10.0 — IDSS123a Organisation**Commander v1.10.0 — IDSS123a Organisation*

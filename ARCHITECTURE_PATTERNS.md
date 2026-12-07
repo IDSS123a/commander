@@ -1,6 +1,6 @@
 # ARCHITECTURE_PATTERNS.md — Universal Structural Rules
 # Commander — Project Operating System
-# Version 1.9.0 — November 2026
+# Version 1.10.0 — December 2026
 
 ---
 
@@ -653,4 +653,4 @@ Any fetch the application makes to a URL supplied or suggested by an untrusted s
 
 ---
 
-*Commander v1.9.0 — IDSS123a Organisation*
+*Commander v1.10.0 — IDSS123a Organisation*
