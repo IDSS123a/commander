@@ -1,6 +1,6 @@
 # ENGINEERING_RULES.md — Universal Engineering Standards
 # Commander — Project Operating System
-# Version 1.10.0 — December 2026
+# Version 1.10.1 — December 2026
 
 ---
 
@@ -474,6 +474,14 @@ Never do these without explicit written approval in the project `DECISION_LOG.md
   content) explicitly and fails the run otherwise; read one real run's log
   after creating it.
 
+- **An alert must reach the owner (v1.10.1 — personal-web-page).** GitHub
+  emails a failed scheduled workflow to the account that last edited it, not
+  to the repository owner: a daily health check failed for 14 days in a row
+  and nobody was told. Send the alert to the owner directly (e.g. Resend
+  from the workflow, `if: failure()`), give the workflow a test switch, and
+  prove the path once with a real test email. The sender domain must be
+  verified in the same provider account as the key.
+
 ---
 
 ## E-13. Mechanically Checkable Rules Ship as Automation `[ACTIVE]` 🟡 STANDARD
@@ -799,4 +807,4 @@ A new AI or service provider first gets a probe that prints status codes and the
 
 ---
 
-*Commander v1.10.0 — IDSS123a Organisation*
+*Commander v1.10.1 — IDSS123a Organisation*

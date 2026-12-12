@@ -1,6 +1,6 @@
 # AUDIT_LOG.md — Commander Audit History
 # Commander — Project Operating System
-# Version 1.9.0 — November 2026
+# Version 1.10.1 — December 2026
 
 ---
 
@@ -647,8 +647,37 @@ completing M-22 step 5 for the BGT project.
 
 ---
 
+## AUDIT-013: Commander v1.10.0 review + personal-web-page outage lessons (v1.10.1)
+
+**Date:** 2026-12-12
+**Trigger:** personal-web-page session-start warning (project v1.8.1,
+Commander v1.10.0); the Director approved `COMMANDER_UPGRADE_v1.10.0_PROPOSAL.md`
+in the project repo ("odobri oba").
+**Conducted by:** Director + Claude Opus 5.5
+
+### Findings in v1.10.0
+- Live stamps uneven (1.8.1, 1.9.0 next to 1.10.0); template missing E-30,
+  E-31, E-33; CHANGELOG duplicated heading and missing separator; README
+  history out of order. The same drift class shipped in v1.6, v1.8.0 and
+  v1.10.0 — manual fixing does not hold, so it is now checked in CI (E-13).
+- From production: the project's chatbot was down 14 days (Gemini key
+  refused, no rotation to the second key) and the daily health-check failure
+  emails went to another account.
+
+### Changes
+See COMMANDER_CHANGELOG.md v1.10.1. No new rules, severity changes or
+deprecations.
+
+### Post-update checklist
+- [x] Live stamps + `VERSION` = 1.10.1, verified by the new CI check run locally
+- [x] Template inlines every 🔴 rule, verified by the same check
+- [x] CHANGELOG, README history, AUDIT_LOG
+- [x] Pushed to `main` and tagged `v1.10.1`; personal-web-page pinned to v1.10.1
+
+---
+
 *Next audit due: January 2027 or after 5th project completion, whichever comes first.*
 
 ---
 
-*Commander v1.9.0 — IDSS123a Organisation*
+*Commander v1.10.1 — IDSS123a Organisation*

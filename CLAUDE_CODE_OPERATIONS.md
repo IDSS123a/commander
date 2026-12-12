@@ -1,6 +1,6 @@
 # CLAUDE_CODE_OPERATIONS.md — Claude Code Operator's Guide
 # Commander — Project Operating System
-# Version 1.10.0 — December 2026
+# Version 1.10.1 — December 2026
 # Applies to: Director's Claude Code sessions on ALL projects
 
 ---
@@ -398,4 +398,4 @@ v1.0  2026-07-13  Initial Claude Code Operations Guide.
 
 ---
 
-*Commander v1.10.0 — IDSS123a Organisation — Davor Mulalić — direktor@idss.ba*
+*Commander v1.10.1 — IDSS123a Organisation — Davor Mulalić — direktor@idss.ba*

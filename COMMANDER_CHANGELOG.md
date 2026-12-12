@@ -7,6 +7,31 @@
 
 ---
 
+## v1.10.1 (2026-12-12) — hygiene, drift check, personal-web-page lessons
+
+Director-approved (personal-web-page, "odobri oba", 2026-12-12) after a
+file-by-file review of v1.10.0. Full entry: `AUDIT_LOG.md` AUDIT-013.
+
+- FIXED (hygiene): live stamps were uneven again (AUDIT_LOG and the
+  CHANGELOG footer 1.9.0, three PROMPT_LIBRARY files 1.8.1); all live stamps
+  and `VERSION` now 1.10.1.
+- FIXED (`automation/PROJECT_CLAUDE_MD_TEMPLATE.md`): the 🔴 rules added in
+  v1.10.0 (E-30, E-31, E-33) were not inlined.
+- FIXED (formatting): duplicated `## v1.8.1` heading and a missing `---`
+  separator in this file; README version history out of order (v1.9.0
+  before v1.10.0) and one duplicated v1.8.1 line.
+- NEW (automation, E-13): `.github/workflows/version-tag.yml` now FAILS when
+  a live version stamp differs from `VERSION` or a 🔴 rule is missing from
+  the CLAUDE.md template — the same drift shipped in v1.6, v1.8.0 and v1.10.0.
+- ADDED Learned-From (E-12): a scheduled check's failure email goes to the
+  account that last edited the workflow, not to the owner — alert the owner
+  directly and test the alert path.
+- ADDED Learned-From (A-5): a key refused with 401/403 is skipped and the
+  next key is tried; the provider's short refusal reason is logged.
+- New rules: none. Severity changes: none. Deprecations: none.
+
+---
+
 ## v1.10.0 (2026-12-07) — BGT end-of-project update, round 2
 
 Director-approved ("odobri", 2026-12-07) after Amendment 1 of
@@ -27,6 +52,8 @@ Director-approved ("odobri", 2026-12-07) after Amendment 1 of
 - CONSTITUTION M-4 Learned-From (BGT, v1.10.0): a free tier is proven only by
   a real answer; UI instructions to the Owner are checked first.
 - DECISION_LOG DL-031 to DL-035.
+
+---
 
 ## v1.9.0 (2026-11-28) — BGT end-of-project update
 
@@ -57,7 +84,7 @@ was read in full. Full entry: `AUDIT_LOG.md` AUDIT-011.
 
 ---
 
-## v1.8.1 (2026-11-20)## v1.8.1 (2026-11-20) — hygiene + personal-web-page maintenance lessons
+## v1.8.1 (2026-11-20) — hygiene + personal-web-page maintenance lessons
 
 Director-approved (personal-web-page, "Ostalo imaš moju saglasnost", 2026-11-20)
 after a file-by-file review of v1.8.0. Full entry: `AUDIT_LOG.md` AUDIT-010.
@@ -629,4 +656,4 @@ blanket MCP server expansion.
 
 ---
 
-*Commander v1.9.0 — IDSS123a Organisation — Davor Mulalić — direktor@idss.ba*
+*Commander v1.10.1 — IDSS123a Organisation — Davor Mulalić — direktor@idss.ba*

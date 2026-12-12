@@ -1,6 +1,6 @@
 # ARCHITECTURE_PATTERNS.md — Universal Structural Rules
 # Commander — Project Operating System
-# Version 1.10.0 — December 2026
+# Version 1.10.1 — December 2026
 
 ---
 
@@ -328,6 +328,8 @@ an invented, ungrounded claim reaches a user as fact.
 
 **Learned from (IBL Lesson Planner, v1.8.0):** streaming adapters are tested by splitting the byte stream at every offset — before the fix, 303 of 314 split points corrupted diacritics (Sprint 05). Before any quota diagnosis or claim about which credential serves what, run a one-request-per-key health check (labels only, duplicate detection): only 5 of 12 keys served the model.
 
+**Learned from (personal-web-page, v1.10.1):** one key refused with 403 PERMISSION_DENIED returned at once and the other keys were never tried — the chatbot was down for 14 days (2026-11-29 → 12-12). A 401/403 is a per-key failure: skip that key, try the next key and the remaining models, and log the provider's short reason (key-shaped tokens stripped), because the bare enum cannot say why a key was refused.
+
 ---
 
 ## A-6. Database Migration Pattern
@@ -653,4 +655,4 @@ Any fetch the application makes to a URL supplied or suggested by an untrusted s
 
 ---
 
-*Commander v1.10.0 — IDSS123a Organisation*
+*Commander v1.10.1 — IDSS123a Organisation*

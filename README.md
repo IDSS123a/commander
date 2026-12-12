@@ -2,7 +2,7 @@
 
 **Owner:** Davor Mulalić — P.U. Internationale Deutsche Schule Sarajevo
 **Purpose:** Universal AI Coding Assistant operating system for all projects
-**Version:** 1.10.0 — December 2026
+**Version:** 1.10.1 — December 2026
 
 ---
 
@@ -267,6 +267,16 @@ v1.3  2026-07  Added: E-13 (checkable rules ship as automation), M-23
                Constraint: every change replaces a manual step or removes
                tokens; subagent rules and MCP expansion rejected by that test.
 
+v1.10.1 2026-12 Hygiene + drift check + personal-web-page lessons: live
+               stamps unified; template inlines E-30, E-31, E-33; CI fails
+               on stamp or template drift; E-12 alert recipient, A-5 key
+               rotation on 401/403.
+
+v1.10.0 2026-12 BGT end-of-project update, round 2 (M-22 KRAJ): new E-30
+               (canonical elements by the system, calibrated LLM gates),
+               E-31 (measure twice with an available instrument), E-32 to
+               E-38; M-4 Learned-From; DL-031 to DL-035.
+
 v1.9.0 2026-11  BGT end-of-project update (M-22 KRAJ): new E-26 (deploy
                identity equals commit identity), E-27 (static derived
                artifacts carry provenance), E-28 (every refund path paired
@@ -274,12 +284,7 @@ v1.9.0 2026-11  BGT end-of-project update (M-22 KRAJ): new E-26 (deploy
                Learned-From additions to M-4, E-12, A-1; FEATURE_LIFECYCLE
                freeze-reopen note; DL-025 to DL-030.
 
-v1.10.0 2026-12 BGT end-of-project update, round 2 (M-22 KRAJ): new E-30
-               (canonical elements by the system, calibrated LLM gates),
-               E-31 (measure twice with an available instrument), E-32 to
-               E-38; M-4 Learned-From; DL-031 to DL-035.
-
-v1.8.1 2026-11  Hygiene + personal-web-page maintenance lessons: every livev1.8.1 2026-11  Hygiene + personal-web-page maintenance lessons: every live
+v1.8.1 2026-11  Hygiene + personal-web-page maintenance lessons: every live
                version stamp unified; CLAUDE.md template now inlines all
                🔴 rules (M-23, M-24, E-18, E-19, E-22, C-12, C-13 were
                missing); A-8 free-plan pausing + E-12 always-green checks.

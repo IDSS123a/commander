@@ -1,4 +1,4 @@
-name: Commander version tag check
+name: Commander version check
 
 # Every VERSION bump gets a matching git tag (CLAUDE_CODE_OPERATIONS.md,
 # CONSTITUTION.md M-22 Step 5). v1.5.3 and v1.5.4 shipped untagged, so
@@ -17,6 +17,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: No version drift (stamps = VERSION, template has every critical rule)
+        # v1.10.1, E-13: the same drift shipped in v1.6, v1.8.0 and v1.10.0.
+        run: bash .github/check-drift.sh
+
       - name: VERSION has a matching tag
         run: |
           sleep 60
